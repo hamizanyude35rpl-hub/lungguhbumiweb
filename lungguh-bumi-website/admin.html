@@ -1,0 +1,457 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Panel Pengelola | Lungguh Bumi</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .admin-page {
+            min-height: 100vh;
+            background: #f4f3ef;
+            padding: 35px 0 70px;
+        }
+
+        .admin-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .admin-head h1 {
+            font-size: 30px;
+            margin: 0;
+        }
+
+        .admin-box {
+            background: #fff;
+            border: 1px solid #ddd;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        .admin-box h2 {
+            font-size: 18px;
+        }
+
+        .admin-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .admin-form label {
+            font-size: 12px;
+            font-weight: 700;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .admin-form input,
+        .admin-form select,
+        .admin-form textarea {
+            border: 1px solid #d8d9d2;
+            padding: 11px;
+            background: white;
+            color: #292c28;
+        }
+
+        .admin-form .wide {
+            grid-column: 1 / -1;
+        }
+
+        .admin-list article {
+            border-top: 1px solid #ddd;
+            padding: 13px 0;
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .admin-list small {
+            display: block;
+            color: #73766f;
+        }
+
+        .delete-btn {
+            border: 1px solid #b9aaa3;
+            background: white;
+            color: #7b4d42;
+            padding: 7px 11px;
+            cursor: pointer;
+        }
+
+        .notice {
+            background: #f3eee5;
+            border-left: 3px solid #9a9b89;
+            padding: 13px 15px;
+            font-size: 12px;
+            color: #55594f;
+            line-height: 1.7;
+        }
+
+        .admin-status {
+            font-size: 12px;
+            color: #626e61;
+            min-height: 18px;
+        }
+
+        @media (max-width: 650px) {
+            .admin-form {
+                grid-template-columns: 1fr;
+            }
+
+            .admin-form .wide {
+                grid-column: auto;
+            }
+
+            .admin-head {
+                align-items: flex-start;
+                gap: 15px;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="site-header">
+        <div class="container nav-wrap">
+
+            <a class="brand" href="index.html">
+                <img
+                    class="brand-logo"
+                    src="assets/logo-lungguh-bumi.jpg"
+                    alt="Logo Lungguh Bumi"
+                >
+            </a>
+
+            <a class="nav-link" href="index.html">
+                Lihat website ↗
+            </a>
+
+        </div>
+    </header>
+
+
+    <!-- Konten Admin -->
+    <main class="admin-page">
+
+        <div class="container">
+
+            <!-- Judul -->
+            <div class="admin-head">
+
+                <div>
+                    <p class="section-kicker">
+                        PENGELOLAAN KONTEN
+                    </p>
+
+                    <h1>Panel Pengelola Proyek</h1>
+                </div>
+
+                <a class="btn btn-dark" href="index.html">
+                    Kembali ke website
+                </a>
+
+            </div>
+
+
+            <!-- Pemberitahuan -->
+            <div class="notice">
+
+                <b>Mode pengembangan lokal.</b>
+
+                Data yang ditambahkan disimpan di penyimpanan
+                browser (localStorage) pada perangkat ini saja.
+
+                Ini belum aman untuk website publik dan belum
+                tersinkron ke perangkat lain.
+
+                Sebelum domain dipublikasikan, panel perlu
+                dipindahkan ke backend dengan login dan
+                database yang aman.
+
+            </div>
+
+
+            <!-- Form Tambah Proyek -->
+            <section class="admin-box">
+
+                <h2>Tambah proyek</h2>
+
+                <form class="admin-form" id="projectForm">
+
+                    <label>
+                        Nama proyek
+
+                        <input
+                            type="text"
+                            id="projectName"
+                            required
+                            placeholder="Contoh: Renovasi Kantor"
+                        >
+                    </label>
+
+
+                    <label>
+                        Lokasi proyek
+
+                        <input
+                            type="text"
+                            id="projectLocation"
+                            required
+                            placeholder="Kota / kabupaten"
+                        >
+                    </label>
+
+
+                    <label>
+                        Kategori
+
+                        <select id="projectCategory">
+
+                            <option value="residential">
+                                Hunian
+                            </option>
+
+                            <option value="commercial">
+                                Komersial / Gudang
+                            </option>
+
+                        </select>
+                    </label>
+
+
+                    <label>
+                        Alamat foto (URL)
+
+                        <input
+                            type="url"
+                            id="projectImage"
+                            placeholder="https://... (opsional)"
+                        >
+                    </label>
+
+
+                    <label class="wide">
+                        Deskripsi
+
+                        <textarea
+                            id="projectDescription"
+                            rows="3"
+                            required
+                            placeholder="Jelaskan pekerjaan proyek..."
+                        ></textarea>
+                    </label>
+
+
+                    <div class="wide">
+
+                        <button class="btn btn-dark" type="submit">
+                            Simpan proyek
+                        </button>
+
+                        <p
+                            class="admin-status"
+                            id="adminStatus"
+                            role="status"
+                        ></p>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+
+            <!-- Daftar Proyek -->
+            <section class="admin-box">
+
+                <h2>Proyek tambahan</h2>
+
+                <div
+                    class="admin-list"
+                    id="adminList"
+                ></div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- JavaScript -->
+    <script>
+
+        // Nama penyimpanan data
+        const KEY = "lb_extra_projects_v1";
+
+
+        // Mengambil data proyek
+        const getProjects = () => {
+            return JSON.parse(
+                localStorage.getItem(KEY) || "[]"
+            );
+        };
+
+
+        // Menyimpan data proyek
+        const saveProjects = (items) => {
+            localStorage.setItem(
+                KEY,
+                JSON.stringify(items)
+            );
+        };
+
+
+        // Mengambil elemen daftar proyek
+        const list = document.getElementById("adminList");
+
+
+        // Menampilkan daftar proyek
+        function render() {
+
+            const items = getProjects();
+
+            list.innerHTML = "";
+
+
+            if (items.length === 0) {
+
+                list.textContent = "Belum ada proyek tambahan.";
+
+                return;
+            }
+
+
+            items.forEach((p, i) => {
+
+                const row = document.createElement("article");
+
+                const info = document.createElement("div");
+
+                const title = document.createElement("b");
+
+                title.textContent = p.name;
+
+
+                const meta = document.createElement("small");
+
+                meta.textContent =
+                    p.location + " · " +
+                    (
+                        p.category === "residential"
+                            ? "Hunian"
+                            : "Komersial / Gudang"
+                    );
+
+
+                info.append(title, meta);
+
+
+                // Tombol hapus
+                const del = document.createElement("button");
+
+                del.className = "delete-btn";
+
+                del.textContent = "Hapus";
+
+
+                del.addEventListener("click", () => {
+
+                    const next = getProjects();
+
+                    next.splice(i, 1);
+
+                    saveProjects(next);
+
+                    render();
+
+                });
+
+
+                row.append(info, del);
+
+                list.append(row);
+
+            });
+
+        }
+
+
+        // Menambahkan proyek baru
+        document
+            .getElementById("projectForm")
+            .addEventListener("submit", (e) => {
+
+                e.preventDefault();
+
+
+                const item = {
+
+                    name: document
+                        .getElementById("projectName")
+                        .value.trim(),
+
+                    location: document
+                        .getElementById("projectLocation")
+                        .value.trim(),
+
+                    category: document
+                        .getElementById("projectCategory")
+                        .value,
+
+                    image: document
+                        .getElementById("projectImage")
+                        .value.trim(),
+
+                    description: document
+                        .getElementById("projectDescription")
+                        .value.trim()
+
+                };
+
+
+                // Menyimpan proyek
+                const items = getProjects();
+
+                items.push(item);
+
+                saveProjects(items);
+
+
+                // Mengosongkan form
+                e.target.reset();
+
+
+                // Menampilkan pesan
+                document.getElementById("adminStatus")
+                    .textContent =
+                    "Proyek tersimpan di browser ini.";
+
+
+                // Memperbarui daftar
+                render();
+
+            });
+
+
+        // Menampilkan proyek saat halaman dibuka
+        render();
+
+    </script>
+
+</body>
+</html>
